@@ -1,4 +1,4 @@
-import { assert, test } from "@hazae41/phobos";
+import { assert, test, throws } from "@hazae41/phobos";
 import { base32 } from "./mod.ts";
 
 test("base32 random", async () => {
@@ -77,4 +77,14 @@ test("base32 #4", async () => {
   assert(encoded === "3DNGX4TJMSXZ27XNTYB6KNAV2N5KSYCF")
 
   assert(sourced.toHex() === decoded.toHex())
+})
+
+test("https://github.com/hazae41/base32/issues/1", async () => {
+  assert(base32.decode("MZXW6YTBOI======").toHex() === new TextEncoder().encode("foobar").toHex())
+
+  assert(throws(() => base32.decode("mzxw6ytboi======")))
+  assert(throws(() => base32.decode("MZXW6YTB0I======")))
+  assert(throws(() => base32.decode("MZXW6===X")))
+
+  console.log(base32.encode(Uint8Array.fromHex("deadbeef")))
 })

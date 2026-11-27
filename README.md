@@ -21,7 +21,7 @@ import { base32 } from "@hazae41/base32"
 
 const text = base32.encode(Uint8Array.fromHex("deadbeef"))
 
-console.log(text) // MRSWCZDCMVSWM===
+console.log(text) // 32W353Y=
 
 const data = base32.decode(text)
 ```

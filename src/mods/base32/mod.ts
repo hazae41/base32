@@ -29,23 +29,38 @@ export namespace base32 {
     let buffer = 0
     let remain = 0
 
-    let cursor = 0
+    let char = 0
+    let byte = 0
 
-    for (let i = 0; i < text.length; i++) {
-      const value = alphabet.indexOf(text[i])
+    for (; char < text.length; char++) {
+      const value = text[char]
 
-      if (value === -1)
-        continue
+      if (value === "=")
+        break
 
-      buffer = (buffer << 5) | value
+      const index = alphabet.indexOf(value)
+
+      if (index === -1)
+        throw new Error()
+
+      buffer = (buffer << 5) | index
 
       for (remain += 5; remain >= 8; remain -= 8)
-        data[cursor++] = (buffer >> (remain - 8)) & 0xff
+        data[byte++] = (buffer >> (remain - 8)) & 0xff
 
       continue
     }
 
-    return data.slice(0, cursor)
+    for (; char < text.length; char++) {
+      const value = text[char]
+
+      if (value === "=")
+        continue
+
+      throw new Error()
+    }
+
+    return data.slice(0, byte)
   }
 
 }
